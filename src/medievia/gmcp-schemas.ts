@@ -42,7 +42,10 @@ export const ExitValuesSchema = z
   .set(z.enum(ExitValues))
   .min(0)
   .max(ExitValues.length);
-export const ExitSchema = z.record(ExitValuesSchema, z.string().nonempty());
+export const ExitSchema = z.partialRecord(
+  z.enum(ExitValues),
+  z.string().nonempty(),
+);
 export const RoomInfoSchema = z.object({
   exits: ExitSchema,
   name: z.string().describe('The name of the current room'),
