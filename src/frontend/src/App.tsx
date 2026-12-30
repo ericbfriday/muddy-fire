@@ -64,7 +64,7 @@ function App() {
           default:
             console.error('Unknown data:', data);
         }
-      } catch (_) {
+      } catch {
         console.log('Message from server:', event.data);
       }
     };
