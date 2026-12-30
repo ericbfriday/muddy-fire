@@ -10,7 +10,6 @@ import { prettyJSON } from 'hono/pretty-json';
 // import { secureHeaders } from 'hono/secure-headers';
 import type { WSEvents } from 'hono/ws';
 import { z } from 'zod';
-import { GMCPSchema } from './medievia/gmcp-schemas';
 
 const characterNames: string[] =
   JSON.parse(Bun.env.CHARACTER_NAMES_JSON ?? '[]') ?? ([] as string[]);
@@ -127,10 +126,12 @@ app.post(
   },
 );
 
-app.post('/gmcp', (c) => {
-  const body = c.req.json();
-  // zValidator('json', GMCPSchema.passthrough()),
-  console.log(JSON.stringify(c.req.json()));
+app.post('/gmcp', async (c) => {
+  try {
+    await c.req.json();
+  } catch {
+    return c.json({ message: 'Invalid JSON' }, 400);
+  }
   return c.json({ message: 'Hello!' });
 });
 
